@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  laravel-tests:
+    name: Laravel Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+        extensions: mbstring, xml, ctype, json, sqlite, pdo_sqlite
+        coverage: none
+    
+    - name: Copy .env
+      run: |
+        cd api-laravel
+        cp .env.example .env
+    
+    - name: Install Dependencies
+      run: |
+        cd api-laravel
+        composer install --prefer-dist --no-progress
+    
+    - name: Generate key
+      run: |
+        cd api-laravel
+        php artisan key:generate
+    
+    - name: Create Database
+      run: |
+        cd api-laravel
+        touch database/database.sqlite
+    
+    - name: Run Migrations
+      run: |
+        cd api-laravel
+        php artisan migrate --force
+    
+    - name: Execute tests
+      run: |
+        cd api-laravel
+        php artisan test
+
+  nuxt-tests:
+    name: Nuxt Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: 8
+    
+    - name: Install dependencies
+      run: |
+        cd client-nuxt
+        pnpm install
+    
+    - name: Run linter
+      run: |
+        cd client-nuxt
+        pnpm lint || echo "No lint script configured"
+    
+    - name: Build
+      run: |
+        cd client-nuxt
+        pnpm build

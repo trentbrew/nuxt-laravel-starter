@@ -1,0 +1,51 @@
+{
+  "name": "laravel-nuxt-starter",
+  "version": "1.0.0",
+  "description": "A production-ready monorepo starter template with Laravel 12 (backend API) and Nuxt 3 (frontend)",
+  "author": "Trent Brew",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "laravel",
+    "nuxt",
+    "vue",
+    "php",
+    "full-stack",
+    "api",
+    "spa",
+    "monorepo",
+    "starter",
+    "template"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/laravel-nuxt-starter.git"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:client\" --names \"API,CLIENT\" --prefix-colors \"blue,green\"",
+    "dev:api": "cd api-laravel && php artisan serve --port=8000",
+    "dev:client": "cd client-nuxt && pnpm dev",
+    "build": "cd client-nuxt && pnpm build",
+    "build:api": "cd api-laravel && composer install --optimize-autoloader --no-dev",
+    "test": "npm run test:api && npm run test:client",
+    "test:api": "cd api-laravel && php artisan test",
+    "test:client": "cd client-nuxt && pnpm test",
+    "lint": "npm run lint:client",
+    "lint:client": "cd client-nuxt && pnpm lint",
+    "format": "prettier --write \"**/*.{js,ts,vue,json,md}\" --ignore-path .gitignore",
+    "setup": "npm run setup:api && npm run setup:client",
+    "setup:api": "cd api-laravel && composer install && cp .env.example .env && php artisan key:generate && php artisan migrate",
+    "setup:client": "cd client-nuxt && pnpm install",
+    "fresh": "npm run fresh:api",
+    "fresh:api": "cd api-laravel && php artisan migrate:fresh --seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0",
+    "php": ">=8.2"
+  }
+}

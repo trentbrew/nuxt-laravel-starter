@@ -1,0 +1,27 @@
+# <type>: <subject>
+#
+# <body>
+#
+# <footer>
+
+# Type can be:
+#   feat     (new feature)
+#   fix      (bug fix)
+#   docs     (documentation)
+#   style    (formatting, missing semi colons, etc)
+#   refactor (refactoring production code)
+#   test     (adding tests, refactoring tests)
+#   chore    (updating build tasks, package manager configs, etc)
+#
+# Subject line (first line):
+#   - Use imperative mood: "Add feature" not "Added feature"
+#   - Don't capitalize first letter
+#   - No period at the end
+#   - Keep under 50 characters
+#
+# Body (optional):
+#   - Explain what and why, not how
+#   - Wrap at 72 characters
+#
+# Footer (optional):
+#   - Reference issues: "Fixes #123" or "Closes #456"
